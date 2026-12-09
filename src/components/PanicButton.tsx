@@ -16,7 +16,7 @@ export default function PanicButton() {
         try {
             const { status } = await Location.requestForegroundPermissionsAsync();
             if (status !== 'granted') {
-                showAlert('ALERTA: POLÍCIA REPORTADA! (Sem localização)');
+                showAlert('BLITZ NÃO REPORTADA: permissão de localização negada.');
                 return;
             }
 
@@ -40,7 +40,7 @@ export default function PanicButton() {
             addHazard(hazard);
             showAlert('ALERTA: POLÍCIA REPORTADA!');
         } catch {
-            showAlert('ALERTA: POLÍCIA REPORTADA! (Erro na localização)');
+            showAlert('BLITZ NÃO REPORTADA: não foi possível obter sua localização.');
         }
     };
 
