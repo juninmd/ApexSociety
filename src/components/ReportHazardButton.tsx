@@ -61,7 +61,7 @@ export default function ReportHazardButton({ type }: ReportHazardButtonProps) {
         try {
             const { status } = await Location.requestForegroundPermissionsAsync();
             if (status !== 'granted') {
-                showAlert(`${config.alertMsg} (Sem localização)`);
+                showAlert(`NÃO REPORTADO: permissão de localização negada.`);
                 return;
             }
 
@@ -89,7 +89,7 @@ export default function ReportHazardButton({ type }: ReportHazardButtonProps) {
                 showAlert(`${config.alertMsg} (+20 SCOUT SCORE)`);
             }
         } catch {
-            showAlert(config.alertMsg);
+            showAlert('NÃO REPORTADO: não foi possível obter sua localização.');
         }
     };
 
