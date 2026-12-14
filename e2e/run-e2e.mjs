@@ -26,41 +26,43 @@ const MIME = {
 };
 
 function serve() {
-    return http
-        .createServer((req, res) => {
-            let urlPath;
-            try {
-                urlPath = decodeURIComponent(req.url.split('?')[0]);
-            } catch {
-                res.writeHead(400);
-                res.end('bad request');
-                return;
-            }
-            // Resolve and confine to dist/: "/..%2f..%2fpackage.json" must not escape the build folder.
-            let filePath = path.resolve(DIST, '.' + urlPath);
-            if (filePath !== DIST && !filePath.startsWith(DIST + path.sep)) {
-                res.writeHead(403);
-                res.end('forbidden');
-                return;
-            }
-            if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-                const asHtml = path.join(DIST, urlPath + '.html');
-                filePath = fs.existsSync(asHtml) ? asHtml : path.join(DIST, 'index.html');
-            }
-            fs.readFile(filePath, (err, data) => {
-                if (err) {
-                    res.writeHead(404);
-                    res.end('not found');
+    return (
+        http
+            .createServer((req, res) => {
+                let urlPath;
+                try {
+                    urlPath = decodeURIComponent(req.url.split('?')[0]);
+                } catch {
+                    res.writeHead(400);
+                    res.end('bad request');
                     return;
                 }
-                res.writeHead(200, {
-                    'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream',
+                // Resolve and confine to dist/: "/..%2f..%2fpackage.json" must not escape the build folder.
+                let filePath = path.resolve(DIST, '.' + urlPath);
+                if (filePath !== DIST && !filePath.startsWith(DIST + path.sep)) {
+                    res.writeHead(403);
+                    res.end('forbidden');
+                    return;
+                }
+                if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+                    const asHtml = path.join(DIST, urlPath + '.html');
+                    filePath = fs.existsSync(asHtml) ? asHtml : path.join(DIST, 'index.html');
+                }
+                fs.readFile(filePath, (err, data) => {
+                    if (err) {
+                        res.writeHead(404);
+                        res.end('not found');
+                        return;
+                    }
+                    res.writeHead(200, {
+                        'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream',
+                    });
+                    res.end(data);
                 });
-                res.end(data);
-            });
-        })
-        // Loopback only: the E2E server must not be reachable from the network.
-        .listen(PORT, '127.0.0.1');
+            })
+            // Loopback only: the E2E server must not be reachable from the network.
+            .listen(PORT, '127.0.0.1')
+    );
 }
 
 async function main() {

@@ -50,7 +50,12 @@ try {
 
     // Values land in attributes and text; JSON_LD is already escaped for its <script> context.
     const escapeHtml = (v: string) =>
-        v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        v
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
 
     Object.entries(replacements).forEach(([placeholder, value]) => {
         const safe = placeholder === '{{JSON_LD}}' ? value || '' : escapeHtml(value || '');
