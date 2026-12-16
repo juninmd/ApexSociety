@@ -21,9 +21,9 @@ describe('ReputationContext decay', () => {
         jest.useRealTimers();
     });
 
-    it('decays after 5 minutes without activity', () => {
-        const { result } = renderHook(() => useReputation(), { wrapper });
-        act(() => {
+    it('decays after 5 minutes without activity', async () => {
+        const { result } = await renderHook(() => useReputation(), { wrapper });
+        await act(() => {
             jest.advanceTimersByTime(6 * MINUTE);
         });
         expect(result.current.isDecaying).toBe(true);
@@ -31,17 +31,17 @@ describe('ReputationContext decay', () => {
     });
 
     // Before, lastActive was frozen at mount, so active players decayed too.
-    it('does not decay right after the player earns reputation', () => {
-        const { result } = renderHook(() => useReputation(), { wrapper });
-        act(() => {
+    it('does not decay right after the player earns reputation', async () => {
+        const { result } = await renderHook(() => useReputation(), { wrapper });
+        await act(() => {
             jest.advanceTimersByTime(5.5 * MINUTE);
         });
-        act(() => {
+        await act(() => {
             result.current.addReputation(50);
         });
         const afterEarning = result.current.reputation;
 
-        act(() => {
+        await act(() => {
             jest.advanceTimersByTime(2 * MINUTE);
         });
 

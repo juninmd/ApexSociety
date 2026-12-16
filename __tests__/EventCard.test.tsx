@@ -25,8 +25,8 @@ describe('EventCard', () => {
         attendees: 50,
     };
 
-    it('renders basic event details correctly', () => {
-        const { getByText } = renderWithContext(<EventCard {...defaultProps} />);
+    it('renders basic event details correctly', async () => {
+        const { getByText } = await renderWithContext(<EventCard {...defaultProps} />);
 
         expect(getByText('Test Event')).toBeTruthy();
         expect(getByText('HOSTED BY Test Host')).toBeTruthy();
@@ -34,27 +34,29 @@ describe('EventCard', () => {
         expect(getByText('12:00')).toBeTruthy();
     });
 
-    it('renders HIGH HYPE badge when hypeScore is >= 100', () => {
-        const { getByText } = renderWithContext(<EventCard {...defaultProps} hypeScore={150} />);
+    it('renders HIGH HYPE badge when hypeScore is >= 100', async () => {
+        const { getByText } = await renderWithContext(
+            <EventCard {...defaultProps} hypeScore={150} />,
+        );
 
         expect(getByText('🔥 HIGH HYPE')).toBeTruthy();
 
-        const { queryByText: queryByTextLow } = renderWithContext(
+        const { queryByText: queryByTextLow } = await renderWithContext(
             <EventCard {...defaultProps} hypeScore={99} />,
         );
 
         expect(queryByTextLow('🔥 HIGH HYPE')).toBeNull();
     });
 
-    it('renders elevated risk warning', () => {
-        const { getByText } = renderWithContext(
+    it('renders elevated risk warning', async () => {
+        const { getByText } = await renderWithContext(
             <EventCard {...defaultProps} elevatedRisk={true} />,
         );
         expect(getByText('⚠️ ELEVATED POLICE RISK')).toBeTruthy();
     });
 
-    it('handles secret event rendering and unlocking', () => {
-        const { getByText, queryByText } = renderWithContext(
+    it('handles secret event rendering and unlocking', async () => {
+        const { getByText, queryByText } = await renderWithContext(
             <EventCard {...defaultProps} isSecret={true} passcode="1234" />,
         );
 

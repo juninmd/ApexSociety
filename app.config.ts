@@ -13,12 +13,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     platforms: ['ios', 'android', 'web'],
     icon: './assets/icon.png',
     userInterfaceStyle: 'light',
-    newArchEnabled: true,
-    splash: {
-        image: './assets/splash-icon.png',
-        resizeMode: 'contain',
-        backgroundColor: '#ffffff',
-    },
     ios: {
         supportsTablet: true,
     },
@@ -28,7 +22,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
             foregroundImage: './assets/adaptive-icon.png',
             backgroundColor: '#ffffff',
         },
-        edgeToEdgeEnabled: true,
         predictiveBackGestureEnabled: false,
     },
     web: {
@@ -43,6 +36,18 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         themeColor: metadata.themeColor,
         backgroundColor: metadata.themeColor,
     },
+    plugins: [
+        'expo-font',
+        'expo-status-bar',
+        [
+            'expo-splash-screen',
+            {
+                image: './assets/splash-icon.png',
+                resizeMode: 'contain',
+                backgroundColor: '#ffffff',
+            },
+        ],
+    ],
     experiments: {
         baseUrl: process.env.GH_PAGES ? '/ApexSociety' : '/',
     },

@@ -36,8 +36,8 @@ describe('PanicButton', () => {
             status: 'denied',
         });
 
-        const { getByText } = render(<PanicButton />);
-        fireEvent.press(getByText('SOS BLITZ'));
+        const { getByText } = await render(<PanicButton />);
+        await fireEvent.press(getByText('SOS BLITZ'));
 
         await waitFor(() => expect(mockShowAlert).toHaveBeenCalledTimes(1));
         expect(mockAddHazard).not.toHaveBeenCalled();
@@ -51,8 +51,8 @@ describe('PanicButton', () => {
         });
         (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('timeout'));
 
-        const { getByText } = render(<PanicButton />);
-        fireEvent.press(getByText('SOS BLITZ'));
+        const { getByText } = await render(<PanicButton />);
+        await fireEvent.press(getByText('SOS BLITZ'));
 
         await waitFor(() => expect(mockShowAlert).toHaveBeenCalledTimes(1));
         expect(mockAddHazard).not.toHaveBeenCalled();
@@ -67,8 +67,8 @@ describe('PanicButton', () => {
             coords: { latitude: -23.5, longitude: -46.6 },
         });
 
-        const { getByText } = render(<PanicButton />);
-        fireEvent.press(getByText('SOS BLITZ'));
+        const { getByText } = await render(<PanicButton />);
+        await fireEvent.press(getByText('SOS BLITZ'));
 
         await waitFor(() => expect(mockAddHazard).toHaveBeenCalledTimes(1));
         expect(mockShowAlert).toHaveBeenCalledWith('ALERTA: POLÍCIA REPORTADA!');

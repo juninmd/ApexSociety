@@ -3,9 +3,9 @@ import { render, fireEvent } from '@testing-library/react-native';
 import CustomButton from '../src/components/CustomButton';
 
 describe('<CustomButton />', () => {
-    it('renders with default primary variant', () => {
+    it('renders with default primary variant', async () => {
         const onPressMock = jest.fn();
-        const { getByText } = render(<CustomButton title="Click Me" onPress={onPressMock} />);
+        const { getByText } = await render(<CustomButton title="Click Me" onPress={onPressMock} />);
 
         const text = getByText('Click Me');
         expect(text).toBeTruthy();
@@ -13,12 +13,12 @@ describe('<CustomButton />', () => {
             expect.arrayContaining([expect.objectContaining({ color: '#000000' })]),
         );
 
-        fireEvent.press(text);
+        await fireEvent.press(text);
         expect(onPressMock).toHaveBeenCalledTimes(1);
     });
 
-    it('renders with secondary variant', () => {
-        const { getByText } = render(
+    it('renders with secondary variant', async () => {
+        const { getByText } = await render(
             <CustomButton title="Secondary" onPress={() => {}} variant="secondary" />,
         );
 
@@ -28,8 +28,8 @@ describe('<CustomButton />', () => {
         );
     });
 
-    it('renders with danger variant', () => {
-        const { getByText } = render(
+    it('renders with danger variant', async () => {
+        const { getByText } = await render(
             <CustomButton title="Danger" onPress={() => {}} variant="danger" />,
         );
 
@@ -39,8 +39,8 @@ describe('<CustomButton />', () => {
         );
     });
 
-    it('renders with invalid variant falling back to default styling', () => {
-        const { getByText } = render(
+    it('renders with invalid variant falling back to default styling', async () => {
+        const { getByText } = await render(
             // @ts-ignore testing invalid prop
             <CustomButton title="Invalid" onPress={() => {}} variant="unknown" />,
         );
@@ -52,11 +52,11 @@ describe('<CustomButton />', () => {
         );
     });
 
-    it('é exposto como botão acessível com o título como nome', () => {
+    it('é exposto como botão acessível com o título como nome', async () => {
         const onPressMock = jest.fn();
-        const { getByRole } = render(<CustomButton title="Entrar" onPress={onPressMock} />);
+        const { getByRole } = await render(<CustomButton title="Entrar" onPress={onPressMock} />);
 
-        fireEvent.press(getByRole('button', { name: 'Entrar' }));
+        await fireEvent.press(getByRole('button', { name: 'Entrar' }));
         expect(onPressMock).toHaveBeenCalledTimes(1);
     });
 });

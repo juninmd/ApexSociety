@@ -1,5 +1,5 @@
 import React from 'react';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react-native';
 import MapHotspots from '../src/components/MapScreen/MapHotspots';
 import { EventProvider } from '../src/context/EventContext';
 import { ReputationProvider } from '../src/context/ReputationContext';
@@ -34,17 +34,14 @@ describe('MapHotspots', () => {
         jest.useRealTimers();
     });
 
-    it('renders without crashing', () => {
-        let tree: any;
-        renderer.act(() => {
-            tree = renderer.create(
-                <ReputationProvider>
-                    <EventProvider>
-                        <MapHotspots />
-                    </EventProvider>
-                </ReputationProvider>,
-            );
-        });
+    it('renders without crashing', async () => {
+        const tree = await render(
+            <ReputationProvider>
+                <EventProvider>
+                    <MapHotspots />
+                </EventProvider>
+            </ReputationProvider>,
+        );
         expect(tree.toJSON()).toBeTruthy();
     });
 });

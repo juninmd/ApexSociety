@@ -22,8 +22,8 @@ describe('MapTerritories', () => {
         jest.useRealTimers();
     });
 
-    it('renders territories correctly', () => {
-        const { getByTestId } = render(
+    it('renders territories correctly', async () => {
+        const { getByTestId } = await render(
             <TurfProvider>
                 <MapTerritories />
             </TurfProvider>,
@@ -32,15 +32,15 @@ describe('MapTerritories', () => {
         expect(getByTestId('territory-circle-t2')).toBeTruthy();
     });
 
-    it('pulses territories with intruders', () => {
-        const { getByTestId } = render(
+    it('pulses territories with intruders', async () => {
+        const { getByTestId } = await render(
             <TurfProvider>
                 <MapTerritories />
             </TurfProvider>,
         );
 
         // Fast forward 1 second for the pulse effect
-        act(() => {
+        await act(() => {
             jest.advanceTimersByTime(1000);
         });
 

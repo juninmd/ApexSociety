@@ -38,8 +38,8 @@ describe('ReportHazardButton', () => {
             status: 'denied',
         });
 
-        const { getByText } = render(<ReportHazardButton type="radar" />);
-        fireEvent.press(getByText('REPORTAR RADAR'));
+        const { getByText } = await render(<ReportHazardButton type="radar" />);
+        await fireEvent.press(getByText('REPORTAR RADAR'));
 
         await waitFor(() => expect(mockShowAlert).toHaveBeenCalledTimes(1));
         expect(mockAddHazard).not.toHaveBeenCalled();
@@ -53,8 +53,8 @@ describe('ReportHazardButton', () => {
         });
         (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('timeout'));
 
-        const { getByText } = render(<ReportHazardButton type="radar" />);
-        fireEvent.press(getByText('REPORTAR RADAR'));
+        const { getByText } = await render(<ReportHazardButton type="radar" />);
+        await fireEvent.press(getByText('REPORTAR RADAR'));
 
         await waitFor(() => expect(mockShowAlert).toHaveBeenCalledTimes(1));
         expect(mockAddHazard).not.toHaveBeenCalled();

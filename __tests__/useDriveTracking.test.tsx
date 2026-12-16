@@ -34,12 +34,12 @@ describe('useDriveTracking', () => {
         });
         const showAlert = jest.fn();
 
-        renderHook(() => useDriveTracking({ hazards: [hazard], showAlert }));
+        await renderHook(() => useDriveTracking({ hazards: [hazard], showAlert }));
         await waitFor(() => expect(Location.watchPositionAsync).toHaveBeenCalledTimes(1));
 
         const near = { coords: { latitude: -23.55, longitude: -46.63 } };
-        act(() => onPosition(near));
-        act(() => onPosition(near));
+        await act(() => onPosition(near));
+        await act(() => onPosition(near));
 
         expect(showAlert).toHaveBeenCalledTimes(1);
         // Raising the alert must not tear down and recreate the subscription.

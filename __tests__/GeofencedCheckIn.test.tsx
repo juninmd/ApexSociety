@@ -37,13 +37,13 @@ describe('GeofencedCheckIn', () => {
         jest.clearAllMocks();
     });
 
-    it('renders null if no coordinates are provided', () => {
-        const { toJSON } = renderWithProvider(<GeofencedCheckIn eventId="e1" />);
+    it('renders null if no coordinates are provided', async () => {
+        const { toJSON } = await renderWithProvider(<GeofencedCheckIn eventId="e1" />);
         expect(toJSON()).toBeNull();
     });
 
-    it('renders button if coordinates are provided', () => {
-        const { getByText } = renderWithProvider(
+    it('renders button if coordinates are provided', async () => {
+        const { getByText } = await renderWithProvider(
             <GeofencedCheckIn eventId="e1" eventLatitude={-23.5} eventLongitude={-46.6} />,
         );
         expect(getByText('GEOFENCED CHECK-IN')).toBeTruthy();
@@ -57,11 +57,11 @@ describe('GeofencedCheckIn', () => {
             coords: { latitude: -23.5, longitude: -46.6 },
         });
 
-        const { getByText } = renderWithProvider(
+        const { getByText } = await renderWithProvider(
             <GeofencedCheckIn eventId="e1" eventLatitude={-23.5} eventLongitude={-46.6} />,
         );
 
-        fireEvent.press(getByText('GEOFENCED CHECK-IN'));
+        await fireEvent.press(getByText('GEOFENCED CHECK-IN'));
 
         await waitFor(() => {
             expect(getByText('CHECKED IN')).toBeTruthy();
@@ -81,11 +81,11 @@ describe('GeofencedCheckIn', () => {
             coords: { latitude: 0, longitude: 0 },
         });
 
-        const { getByText } = renderWithProvider(
+        const { getByText } = await renderWithProvider(
             <GeofencedCheckIn eventId="e1" eventLatitude={-23.5} eventLongitude={-46.6} />,
         );
 
-        fireEvent.press(getByText('GEOFENCED CHECK-IN'));
+        await fireEvent.press(getByText('GEOFENCED CHECK-IN'));
 
         await waitFor(() => {
             expect(Alert.alert).toHaveBeenCalledWith(
@@ -116,21 +116,21 @@ describe('GeofencedCheckIn', () => {
                 </ReputationProvider>
             </TurfProvider>
         );
-        const { getByText, rerender } = render(<Harness show />);
+        const { getByText, rerender } = await render(<Harness show />);
 
-        fireEvent.press(getByText('GEOFENCED CHECK-IN'));
+        await fireEvent.press(getByText('GEOFENCED CHECK-IN'));
         await waitFor(() => expect(getByText('CHECKED IN')).toBeTruthy());
         expect(Alert.alert).toHaveBeenCalledTimes(1);
 
         // Remounting the card inside the same provider must keep it checked in.
-        rerender(<Harness show={false} />);
-        rerender(<Harness show />);
+        await rerender(<Harness show={false} />);
+        await rerender(<Harness show />);
         expect(getByText('CHECKED IN')).toBeTruthy();
         expect(Alert.alert).toHaveBeenCalledTimes(1);
     });
 
-    it('treats a 0 coordinate as a valid location, not as missing', () => {
-        const { getByText } = renderWithProvider(
+    it('treats a 0 coordinate as a valid location, not as missing', async () => {
+        const { getByText } = await renderWithProvider(
             <GeofencedCheckIn eventId="e0" eventLatitude={0} eventLongitude={0} />,
         );
         expect(getByText('GEOFENCED CHECK-IN')).toBeTruthy();

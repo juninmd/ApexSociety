@@ -11,67 +11,67 @@ describe('UIContext', () => {
         jest.useRealTimers();
     });
 
-    it('provides default alert state', () => {
+    it('provides default alert state', async () => {
         const wrapper = ({ children }: { children: React.ReactNode }) => (
             <UIProvider>{children}</UIProvider>
         );
-        const { result } = renderHook(() => useUI(), { wrapper });
+        const { result } = await renderHook(() => useUI(), { wrapper });
         expect(result.current.alertMessage).toBeNull();
     });
 
-    it('shows and hides alert', () => {
+    it('shows and hides alert', async () => {
         const wrapper = ({ children }: { children: React.ReactNode }) => (
             <UIProvider>{children}</UIProvider>
         );
-        const { result } = renderHook(() => useUI(), { wrapper });
+        const { result } = await renderHook(() => useUI(), { wrapper });
 
-        act(() => {
+        await act(() => {
             result.current.showAlert('Test Alert');
         });
 
         expect(result.current.alertMessage).toBe('Test Alert');
 
-        act(() => {
+        await act(() => {
             result.current.hideAlert();
         });
 
         expect(result.current.alertMessage).toBeNull();
     });
 
-    it('auto hides alert after timeout', () => {
+    it('auto hides alert after timeout', async () => {
         const wrapper = ({ children }: { children: React.ReactNode }) => (
             <UIProvider>{children}</UIProvider>
         );
-        const { result } = renderHook(() => useUI(), { wrapper });
+        const { result } = await renderHook(() => useUI(), { wrapper });
 
-        act(() => {
+        await act(() => {
             result.current.showAlert('Test Alert Timeout');
         });
 
         expect(result.current.alertMessage).toBe('Test Alert Timeout');
 
-        act(() => {
+        await act(() => {
             jest.advanceTimersByTime(4000);
         });
 
         expect(result.current.alertMessage).toBeNull();
     });
 
-    it('provides default notification state', () => {
+    it('provides default notification state', async () => {
         const wrapper = ({ children }: { children: React.ReactNode }) => (
             <UIProvider>{children}</UIProvider>
         );
-        const { result } = renderHook(() => useUI(), { wrapper });
+        const { result } = await renderHook(() => useUI(), { wrapper });
         expect(result.current.notifications).toEqual([]);
     });
 
-    it('adds and removes notifications', () => {
+    it('adds and removes notifications', async () => {
         const wrapper = ({ children }: { children: React.ReactNode }) => (
             <UIProvider>{children}</UIProvider>
         );
-        const { result } = renderHook(() => useUI(), { wrapper });
+        const { result } = await renderHook(() => useUI(), { wrapper });
 
-        act(() => {
+        await act(() => {
             result.current.addNotification({
                 title: 'Test',
                 message: 'Message',
@@ -84,7 +84,7 @@ describe('UIContext', () => {
 
         const id = result.current.notifications[0].id;
 
-        act(() => {
+        await act(() => {
             result.current.removeNotification(id);
         });
 

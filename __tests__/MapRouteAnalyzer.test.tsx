@@ -9,7 +9,7 @@ describe('MapRouteAnalyzer', () => {
         jest.clearAllMocks();
     });
 
-    it('returns null if not visible', () => {
+    it('returns null if not visible', async () => {
         jest.spyOn(HazardContext, 'useHazards').mockReturnValue({
             hazards: [],
             heatLevel: 0,
@@ -28,11 +28,11 @@ describe('MapRouteAnalyzer', () => {
             isFoggy: false,
         });
 
-        const { toJSON } = render(<MapRouteAnalyzer visible={false} />);
+        const { toJSON } = await render(<MapRouteAnalyzer visible={false} />);
         expect(toJSON()).toBeNull();
     });
 
-    it('calculates low risk for clear weather and no hazards', () => {
+    it('calculates low risk for clear weather and no hazards', async () => {
         jest.spyOn(HazardContext, 'useHazards').mockReturnValue({
             hazards: [],
             heatLevel: 0,
@@ -51,14 +51,14 @@ describe('MapRouteAnalyzer', () => {
             isFoggy: false,
         });
 
-        const { getByText } = render(<MapRouteAnalyzer visible={true} />);
+        const { getByText } = await render(<MapRouteAnalyzer visible={true} />);
 
         expect(getByText('AI ROUTE ANALYZER')).toBeTruthy();
         expect(getByText('1.0x')).toBeTruthy();
         expect(getByText('LOW RISK')).toBeTruthy();
     });
 
-    it('calculates high risk for heat level 2', () => {
+    it('calculates high risk for heat level 2', async () => {
         jest.spyOn(HazardContext, 'useHazards').mockReturnValue({
             hazards: [],
             heatLevel: 2,
@@ -77,14 +77,14 @@ describe('MapRouteAnalyzer', () => {
             isFoggy: false,
         });
 
-        const { getByText } = render(<MapRouteAnalyzer visible={true} />);
+        const { getByText } = await render(<MapRouteAnalyzer visible={true} />);
 
         // base 1.0 + (0.5 * 2) = 2.0x -> HIGH RISK
         expect(getByText('2.0x')).toBeTruthy();
         expect(getByText('HIGH RISK')).toBeTruthy();
     });
 
-    it('calculates extreme risk for rain and heat level 2', () => {
+    it('calculates extreme risk for rain and heat level 2', async () => {
         jest.spyOn(HazardContext, 'useHazards').mockReturnValue({
             hazards: [],
             heatLevel: 2,
@@ -103,7 +103,7 @@ describe('MapRouteAnalyzer', () => {
             isFoggy: false,
         });
 
-        const { getByText } = render(<MapRouteAnalyzer visible={true} />);
+        const { getByText } = await render(<MapRouteAnalyzer visible={true} />);
 
         // base 1.0 + (0.5 * 2) + 1.0 = 3.0x -> EXTREME RISK
         expect(getByText('3.0x')).toBeTruthy();
