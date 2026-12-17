@@ -19,19 +19,21 @@ describe('<CreateCrewScreen />', () => {
         jest.clearAllMocks();
     });
 
-    it('renders correctly', () => {
-        const { getAllByText, getByText, getByPlaceholderText } = render(<CreateCrewScreen />);
+    it('renders correctly', async () => {
+        const { getAllByText, getByText, getByPlaceholderText } = await render(
+            <CreateCrewScreen />,
+        );
 
         expect(getAllByText('CRIAR EQUIPE').length).toBe(2);
         expect(getByText('NOME DA EQUIPE')).toBeTruthy();
         expect(getByPlaceholderText('Ex: Corredores Noturnos')).toBeTruthy();
     });
 
-    it('shows error if name or tag is empty', () => {
-        const { getAllByText } = render(<CreateCrewScreen />);
+    it('shows error if name or tag is empty', async () => {
+        const { getAllByText } = await render(<CreateCrewScreen />);
         const createBtn = getAllByText('CRIAR EQUIPE')[1]; // Second one is the button
 
-        fireEvent.press(createBtn);
+        await fireEvent.press(createBtn);
 
         expect(Alert.alert).toHaveBeenCalledWith(
             'Erro',
@@ -39,34 +41,34 @@ describe('<CreateCrewScreen />', () => {
         );
     });
 
-    it('shows error if tag is more than 5 characters', () => {
-        const { getByPlaceholderText, getAllByText } = render(<CreateCrewScreen />);
+    it('shows error if tag is more than 5 characters', async () => {
+        const { getByPlaceholderText, getAllByText } = await render(<CreateCrewScreen />);
 
         const nameInput = getByPlaceholderText('Ex: Corredores Noturnos');
         const tagInput = getByPlaceholderText('Ex: CORR');
         const createBtn = getAllByText('CRIAR EQUIPE')[1];
 
-        fireEvent.changeText(nameInput, 'My Crew');
-        fireEvent.changeText(tagInput, 'TOOLONG');
+        await fireEvent.changeText(nameInput, 'My Crew');
+        await fireEvent.changeText(tagInput, 'TOOLONG');
 
-        fireEvent.press(createBtn);
+        await fireEvent.press(createBtn);
 
         expect(Alert.alert).toHaveBeenCalledWith('Erro', 'A Tag deve ter 5 caracteres ou menos');
     });
 
-    it('creates crew successfully and goes back', () => {
-        const { getByPlaceholderText, getAllByText } = render(<CreateCrewScreen />);
+    it('creates crew successfully and goes back', async () => {
+        const { getByPlaceholderText, getAllByText } = await render(<CreateCrewScreen />);
 
         const nameInput = getByPlaceholderText('Ex: Corredores Noturnos');
         const tagInput = getByPlaceholderText('Ex: CORR');
         const descInput = getByPlaceholderText('Sobre o que é a sua equipe?');
         const createBtn = getAllByText('CRIAR EQUIPE')[1];
 
-        fireEvent.changeText(nameInput, 'My Crew');
-        fireEvent.changeText(tagInput, 'COOL');
-        fireEvent.changeText(descInput, 'A really cool crew');
+        await fireEvent.changeText(nameInput, 'My Crew');
+        await fireEvent.changeText(tagInput, 'COOL');
+        await fireEvent.changeText(descInput, 'A really cool crew');
 
-        fireEvent.press(createBtn);
+        await fireEvent.press(createBtn);
 
         expect(Alert.alert).toHaveBeenCalledWith(
             'Sucesso',
@@ -82,11 +84,11 @@ describe('<CreateCrewScreen />', () => {
         expect(mockGoBack).toHaveBeenCalled();
     });
 
-    it('calls goBack when cancel is pressed', () => {
-        const { getByText } = render(<CreateCrewScreen />);
+    it('calls goBack when cancel is pressed', async () => {
+        const { getByText } = await render(<CreateCrewScreen />);
         const cancelBtn = getByText('CANCELAR');
 
-        fireEvent.press(cancelBtn);
+        await fireEvent.press(cancelBtn);
 
         expect(mockGoBack).toHaveBeenCalled();
     });

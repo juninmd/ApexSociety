@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
         maxWidth: '70%',
     },
     heatOverlay: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         backgroundColor: 'rgba(255, 0, 0, 0.2)',
     },
     intrusionBanner: {

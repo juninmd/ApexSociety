@@ -13,7 +13,7 @@ jest.mock('../src/navigation/AppNavigator', () => {
 
 describe('<App />', () => {
     it('renders correctly', async () => {
-        const { getByTestId } = render(<App />);
+        const { getByTestId } = await render(<App />);
         await waitFor(() => {
             expect(getByTestId('app-navigator')).toBeDefined();
         });

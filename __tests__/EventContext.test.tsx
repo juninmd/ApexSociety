@@ -4,20 +4,20 @@ import { EventProvider, useEvents } from '../src/context/EventContext';
 import { Event } from '../src/types';
 
 describe('EventContext', () => {
-    it('provides initial events', () => {
+    it('provides initial events', async () => {
         const wrapper = ({ children }: { children: React.ReactNode }) => (
             <EventProvider>{children}</EventProvider>
         );
-        const { result } = renderHook(() => useEvents(), { wrapper });
+        const { result } = await renderHook(() => useEvents(), { wrapper });
 
         expect(result.current.events.length).toBeGreaterThan(0);
     });
 
-    it('adds a new event', () => {
+    it('adds a new event', async () => {
         const wrapper = ({ children }: { children: React.ReactNode }) => (
             <EventProvider>{children}</EventProvider>
         );
-        const { result } = renderHook(() => useEvents(), { wrapper });
+        const { result } = await renderHook(() => useEvents(), { wrapper });
 
         const newEvent: Event = {
             id: 'test-event',
@@ -30,7 +30,7 @@ describe('EventContext', () => {
             isPrivate: false,
         };
 
-        act(() => {
+        await act(() => {
             result.current.addEvent(newEvent);
         });
 

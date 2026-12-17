@@ -51,7 +51,7 @@ export default function EventHypeIndicator({ hypeScore }: EventHypeIndicatorProp
 
 const styles = StyleSheet.create({
     glowContainer: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         borderWidth: 2,
         borderColor: '#FF6400',
         borderRadius: 8,

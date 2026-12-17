@@ -8,10 +8,10 @@ jest.mock('../src/utils/alert', () => ({ showAlert: jest.fn() }));
 describe('ChallengeCrewModal wager', () => {
     beforeEach(() => jest.clearAllMocks());
 
-    const submit = (wager: string) => {
+    const submit = async (wager: string) => {
         const onChallenge = jest.fn();
         const onClose = jest.fn();
-        const screen = render(
+        const screen = await render(
             <ChallengeCrewModal
                 visible
                 crewName="Night Riders"
@@ -19,20 +19,20 @@ describe('ChallengeCrewModal wager', () => {
                 onChallenge={onChallenge}
             />,
         );
-        fireEvent.changeText(screen.getByDisplayValue('100'), wager);
-        fireEvent.press(screen.getByText('ENVIAR DESAFIO'));
+        await fireEvent.changeText(screen.getByDisplayValue('100'), wager);
+        await fireEvent.press(screen.getByText('ENVIAR DESAFIO'));
         return { onChallenge, onClose };
     };
 
-    it('sends a whole-number wager', () => {
-        const { onChallenge, onClose } = submit('250');
+    it('sends a whole-number wager', async () => {
+        const { onChallenge, onClose } = await submit('250');
         expect(onChallenge).toHaveBeenCalledWith(250);
         expect(onClose).toHaveBeenCalled();
     });
 
     // "1.000" (pt-BR thousands) used to become a wager of 1 REP.
-    it.each(['1.000', '50abc'])('rejects %p instead of truncating it', (wager) => {
-        const { onChallenge, onClose } = submit(wager);
+    it.each(['1.000', '50abc'])('rejects %p instead of truncating it', async (wager) => {
+        const { onChallenge, onClose } = await submit(wager);
         expect(onChallenge).not.toHaveBeenCalled();
         expect(onClose).not.toHaveBeenCalled();
         expect(showAlert).toHaveBeenCalledWith('Erro', expect.stringContaining('só com números'));

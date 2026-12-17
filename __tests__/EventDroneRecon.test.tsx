@@ -9,8 +9,8 @@ jest.mock('../src/context/HazardContext', () => ({
 }));
 
 describe('EventDroneRecon', () => {
-    it('renders correctly', () => {
-        const { getByText } = render(
+    it('renders correctly', async () => {
+        const { getByText } = await render(
             <EventDroneRecon
                 visible={true}
                 eventLocation={{ latitude: 0, longitude: 0 }}

@@ -21,8 +21,8 @@ describe('<CrewListScreen />', () => {
         );
     };
 
-    it('renders correctly', () => {
-        const { getByText } = renderScreen();
+    it('renders correctly', async () => {
+        const { getByText } = await renderScreen();
 
         // Header
         expect(getByText('EQUIPES')).toBeTruthy();
@@ -35,20 +35,20 @@ describe('<CrewListScreen />', () => {
         expect(getByText('CRIAR EQUIPE')).toBeTruthy();
     });
 
-    it('navigates to CreateCrew on button press', () => {
-        const { getByText } = renderScreen();
+    it('navigates to CreateCrew on button press', async () => {
+        const { getByText } = await renderScreen();
 
         const button = getByText('CRIAR EQUIPE');
-        fireEvent.press(button);
+        await fireEvent.press(button);
 
         expect(mockNavigate).toHaveBeenCalledWith('CreateCrew');
     });
 
-    it('navigates to CrewDetails on item press', () => {
-        const { getByText } = renderScreen();
+    it('navigates to CrewDetails on item press', async () => {
+        const { getByText } = await renderScreen();
 
         const crewItem = getByText(MOCK_CREWS[0].name);
-        fireEvent.press(crewItem);
+        await fireEvent.press(crewItem);
 
         expect(mockNavigate).toHaveBeenCalledWith('CrewDetails', { crewId: MOCK_CREWS[0].id });
     });

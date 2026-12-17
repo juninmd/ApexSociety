@@ -16,8 +16,8 @@ jest.mock('../src/context/EventContext', () => ({
 }));
 
 describe('EventCardFooter', () => {
-    it('renders correctly', () => {
-        const { getByText } = render(<EventCardFooter eventId="test-1" attendees={10} />);
+    it('renders correctly', async () => {
+        const { getByText } = await render(<EventCardFooter eventId="test-1" attendees={10} />);
         expect(getByText('10 GOING')).toBeTruthy();
     });
 });

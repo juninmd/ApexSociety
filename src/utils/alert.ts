@@ -9,7 +9,7 @@ export function showAlert(...args: Parameters<typeof Alert.alert>): void {
     }
 
     const [title, message, buttons] = args;
-    const text = message ? `${title}\n\n${message}` : title;
+    const text = message ? `${title ?? ''}\n\n${message}` : (title ?? '');
     const cancel = buttons?.find((b) => b.style === 'cancel');
     const action = buttons?.find((b) => b !== cancel);
 

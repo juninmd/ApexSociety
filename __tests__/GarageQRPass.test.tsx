@@ -1,5 +1,5 @@
 import React from 'react';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react-native';
 import GarageQRPass from '../src/components/GarageQRPass';
 
 jest.mock('react-native-svg', () => {
@@ -23,11 +23,8 @@ jest.mock('react-native-svg', () => {
 });
 
 describe('GarageQRPass', () => {
-    it('renders correctly with an eventId', () => {
-        let tree: any;
-        renderer.act(() => {
-            tree = renderer.create(<GarageQRPass eventId="event-test-123" />);
-        });
+    it('renders correctly with an eventId', async () => {
+        const tree = await render(<GarageQRPass eventId="event-test-123" />);
         expect(tree.toJSON()).toBeTruthy();
     });
 });
