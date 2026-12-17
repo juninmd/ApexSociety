@@ -20,12 +20,13 @@ overrides:
   postcss: '>=8.5.23'
   uuid: '>=14.0.0'
   defu: '>=6.1.5'
-  tar: '>=7.5.21'
+  tar: '>=8.0.2 <9.0.0'
+  cross-spawn@7.0.6: '>=7.1.1 <8.0.0'
   esbuild: '>=0.28.1'
   '@eslint/plugin-kit': '>=0.3.4'
   js-yaml: '>=5.4.1'
   nanoid: '>=3.3.18'
-  ws: '>=8.20.1'
+  ws: '>=8.23.0 <9.0.0'
   '@opentelemetry/core': '>=2.8.0'
   http-proxy-middleware: '>=3.0.6'
   find-my-way: '>=9.7.0'
@@ -235,7 +236,7 @@ importers:
         specifier: '>=1.2.2'
         version: 1.3.0
       tar:
-        specifier: '>=7.5.21'
+        specifier: '>=8.0.2 <9.0.0'
         version: 8.1.9
       test-renderer:
         specifier: ~1.3.3
@@ -968,7 +969,7 @@ packages:
   '@expo/ws-tunnel@2.1.2':
     resolution: {integrity: sha512-rL1m6Foo2nsgjT2FTXGJv29ctNopCfNxiP1TRntI4ZJt2+CVAi4S91+9eRHyoBdp/0sAM9XGFEt5poVaiHPziQ==}
     peerDependencies:
-      ws: '>=8.20.1'
+      ws: '>=8.23.0 <9.0.0'
 
   '@expo/xcpretty@4.4.7':
     resolution: {integrity: sha512-EbxYllZ7/ozONVZd425cm4XnolfW+AmSFT5aP7Jdno6oc3WrYQcHz2CO20z/2rwWwYgztmV2PXvYH+BQ8YFjqg==}
