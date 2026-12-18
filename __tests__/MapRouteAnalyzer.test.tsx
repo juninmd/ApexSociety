@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { render, fireEvent } from '@testing-library/react-native';
 import MapRouteAnalyzer from '../src/components/MapScreen/MapRouteAnalyzer';
 import * as HazardContext from '../src/context/HazardContext';
 import * as WeatherHook from '../src/hooks/useWeather';
@@ -111,5 +111,37 @@ describe('MapRouteAnalyzer', () => {
         expect(
             getByText('Warning: Active hazards or poor weather detected on route.'),
         ).toBeTruthy();
+    });
+
+    it('plots the evasion route through the shared planner passed by MapScreen', async () => {
+        jest.spyOn(HazardContext, 'useHazards').mockReturnValue({
+            hazards: [],
+            heatLevel: 3,
+            addHazard: jest.fn(),
+            verifyHazard: jest.fn(),
+            getHeatMapDensity: jest.fn().mockReturnValue(1),
+            isJammerActive: false,
+            activateJammer: jest.fn(),
+            isFakePlatesActive: false,
+            activateFakePlates: jest.fn(),
+            deployHeatDecoy: jest.fn(),
+        });
+        jest.spyOn(WeatherHook, 'useWeather').mockReturnValue({
+            isRaining: true,
+            condition: 'rain',
+            isFoggy: false,
+        });
+        const planner = {
+            isPlannerActive: false,
+            togglePlanner: jest.fn(),
+            addWaypoint: jest.fn(),
+        };
+
+        const { getByText } = await render(<MapRouteAnalyzer visible={true} planner={planner} />);
+        await fireEvent.press(getByText('FIND NEAREST SAFEHOUSE'));
+
+        expect(planner.togglePlanner).toHaveBeenCalledTimes(1);
+        expect(planner.addWaypoint).toHaveBeenCalledTimes(3);
+        expect(getByText('ROUTED TO SAFEHOUSE')).toBeTruthy();
     });
 });

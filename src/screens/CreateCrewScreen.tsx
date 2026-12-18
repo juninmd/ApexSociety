@@ -14,12 +14,15 @@ export default function CreateCrewScreen() {
     const [description, setDescription] = useState('');
 
     const handleCreate = () => {
-        if (!name || !tag) {
+        const crewName = name.trim();
+        const crewTag = tag.trim();
+
+        if (!crewName || !crewTag) {
             showAlert('Erro', 'Por favor, preencha o Nome e a Tag da Equipe');
             return;
         }
 
-        if (tag.length > 5) {
+        if (crewTag.length > 5) {
             showAlert('Erro', 'A Tag deve ter 5 caracteres ou menos');
             return;
         }
