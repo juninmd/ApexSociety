@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useConvoy } from '../context/ConvoyContext';
 import { useReputation } from '../context/ReputationContext';
 
@@ -9,31 +9,17 @@ const SLIPSTREAM_MAX_DISTANCE = 0.005; // Mock latitude/longitude distance thres
 export function useSlipstream(currentSpeed: number) {
     const { isConvoyActive, crewMembers } = useConvoy();
     const { addReputation } = useReputation();
-    const [isDrafting, setIsDrafting] = useState(false);
 
-    // Simulate current user location to calculate distance (in a real app, use Location context)
-    // For this gamification demo, we use a fixed central point and compare with mock crew coordinates.
+    // Derived during render instead of scheduling a timeout on every speed tick.
+    const isDrafting = useMemo(() => {
+        if (!isConvoyActive || currentSpeed < SLIPSTREAM_MIN_SPEED) return false;
 
-    useEffect(() => {
-        let draftingState = false;
-
-        if (isConvoyActive && currentSpeed >= SLIPSTREAM_MIN_SPEED) {
-            draftingState = crewMembers.some((member) => {
-                const latDiff = Math.abs(member.location.latitude - -23.5505);
-                const lngDiff = Math.abs(member.location.longitude - -46.6333);
-                // Simple euclidean distance approximation for the mock
-                const distance = Math.sqrt(latDiff * latDiff + lngDiff * lngDiff);
-                return distance < SLIPSTREAM_MAX_DISTANCE;
-            });
-        }
-
-        // This is safe since we only trigger a re-render if it changed
-        setTimeout(() => {
-            setIsDrafting((prev) => {
-                if (prev !== draftingState) return draftingState;
-                return prev;
-            });
-        }, 0);
+        return crewMembers.some((member) => {
+            const latDiff = Math.abs(member.location.latitude - -23.5505);
+            const lngDiff = Math.abs(member.location.longitude - -46.6333);
+            // Simple euclidean distance approximation for the mock
+            return Math.sqrt(latDiff * latDiff + lngDiff * lngDiff) < SLIPSTREAM_MAX_DISTANCE;
+        });
     }, [isConvoyActive, currentSpeed, crewMembers]);
 
     // Award passive REP while drafting

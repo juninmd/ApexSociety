@@ -1,4 +1,12 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, {
+    createContext,
+    useCallback,
+    useContext,
+    useEffect,
+    useMemo,
+    useState,
+    ReactNode,
+} from 'react';
 import { Event } from '../types';
 import { MOCK_EVENTS } from '../data/mock';
 
@@ -32,11 +40,11 @@ interface EventProviderProps {
 export const EventProvider: React.FC<EventProviderProps> = ({ children }) => {
     const [events, setEvents] = useState<Event[]>(MOCK_EVENTS);
 
-    const addEvent = (event: Event) => {
+    const addEvent = useCallback((event: Event) => {
         setEvents((prevEvents) => [event, ...prevEvents]);
-    };
+    }, []);
 
-    const incrementHype = (eventId: string) => {
+    const incrementHype = useCallback((eventId: string) => {
         setEvents((prevEvents) =>
             prevEvents.map((event) => {
                 if (event.id === eventId) {
@@ -46,9 +54,9 @@ export const EventProvider: React.FC<EventProviderProps> = ({ children }) => {
                 return event;
             }),
         );
-    };
+    }, []);
 
-    const updateEventStatus = (eventId: string, status: 'active' | 'scatter') => {
+    const updateEventStatus = useCallback((eventId: string, status: 'active' | 'scatter') => {
         setEvents((prevEvents) =>
             prevEvents.map((event) => {
                 if (event.id === eventId) {
@@ -57,9 +65,9 @@ export const EventProvider: React.FC<EventProviderProps> = ({ children }) => {
                 return event;
             }),
         );
-    };
+    }, []);
 
-    const getEventHeatmaps = () => {
+    const getEventHeatmaps = useCallback(() => {
         return events
             .filter((event) => (event.hypeScore || 0) > 50 && event.location.latitude !== 0)
             .map((event) => ({
@@ -71,7 +79,7 @@ export const EventProvider: React.FC<EventProviderProps> = ({ children }) => {
                 radius: Math.min(2000, 500 + (event.hypeScore || 0) * 10),
                 color: 'rgba(255, 165, 0, 0.4)', // Orange for high hype events
             }));
-    };
+    }, [events]);
 
     useEffect(() => {
         if (process.env.NODE_ENV === 'test') {
@@ -95,11 +103,10 @@ export const EventProvider: React.FC<EventProviderProps> = ({ children }) => {
         return () => clearInterval(interval);
     }, []);
 
-    return (
-        <EventContext.Provider
-            value={{ events, addEvent, incrementHype, updateEventStatus, getEventHeatmaps }}
-        >
-            {children}
-        </EventContext.Provider>
+    const value = useMemo(
+        () => ({ events, addEvent, incrementHype, updateEventStatus, getEventHeatmaps }),
+        [events, addEvent, incrementHype, updateEventStatus, getEventHeatmaps],
     );
+
+    return <EventContext.Provider value={value}>{children}</EventContext.Provider>;
 };
