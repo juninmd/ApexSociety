@@ -5,9 +5,9 @@
 **O app definitivo para entusiastas de carros e corridas underground, inspirado no FIRST2.**<br/>
 Marque corridas de rua, eventos de carro e encontros automotivos, crie sua equipe e veja alertas de blitz, radar e acidentes (hoje locais, sem fonte em tempo real; ver [Limitações](#-known-limitations)).
 
-[![Expo](https://img.shields.io/badge/Expo-54.x-000000?logo=expo)](https://expo.dev/)
-[![React Native](https://img.shields.io/badge/React_Native-0.81-61DAFB?logo=react)](https://reactnative.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![Expo](https://img.shields.io/badge/Expo-58.x-000000?logo=expo)](https://expo.dev/)
+[![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react)](https://reactnative.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6?logo=typescript)](https://www.typescriptlang.org/)
 [![GitHub Pages Status](https://github.com/juninmd/ApexSociety/actions/workflows/deploy.yml/badge.svg)](https://juninmd.github.io/ApexSociety/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](package.json)
 ![Status: Active](https://img.shields.io/badge/Status-Active-brightgreen.svg)
@@ -32,7 +32,7 @@ _O deploy é atualizado automaticamente a cada push na branch `main`._
 
 ## ✨ Features
 
-- **Immersive Visuals**: High-fidelity UI with linear gradients and glassmorphism effects (Expo Blur).
+- **Immersive Visuals**: High-fidelity dark track-day UI with linear gradients and SVG accents.
 - **Geospatial Intelligence**: Integrated maps and location services via `react-native-maps` and `expo-location`.
 - **Custom Typography**: Premium font integration using Google Fonts (Oswald & Roboto).
 - **Fluid Navigation**: Native-stack and bottom-tab navigation for a seamless user journey.
@@ -78,8 +78,8 @@ Capturas da versão web (viewport 420x900) com os dados fictícios do próprio a
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Expo 54 (React Native)
-- **Styling**: Linear Gradient + SVG + Blur
+- **Framework**: Expo 58 (React Native 0.88)
+- **Styling**: Linear Gradient + SVG
 - **Navigation**: React Navigation 7
 - **Maps**: React Native Maps
 - **State**: React Context / Hooks
@@ -125,6 +125,7 @@ pnpm web            # versão web local (expo start --web)
 pnpm type-check     # tsc --noEmit
 pnpm lint           # eslint .
 pnpm test           # jest
+pnpm test:ci        # jest --ci --coverage
 pnpm build:web      # exporta a versão web para dist/
 pnpm test:e2e       # build web + Playwright em e2e/run-e2e.mjs, salva capturas em e2e/screenshots/
 ```
@@ -148,12 +149,12 @@ This project adheres to the **Antigravity** code standards:
 
 - Os dados (usuários, eventos, equipes, garagem) vêm de mocks em `src/data/`; não há backend nem persistência.
 - A versão web mostra uma tela de apresentação na aba Mapa (`MapScreen.web.tsx`); o mapa interativo com `react-native-maps` é do app nativo.
-- `e2e/run-e2e.mjs` não faz login, então as capturas de Eventos, Equipes e Perfil que ele gera mostram a tela de login.
+- O login é só em memória (`AuthContext`): recarregar a página ou abrir um deep-link volta para a tela de login. O `e2e/run-e2e.mjs` autentica na tela inicial e depois navega pelas abas.
 - Não há chamadas de rede em `src/`: os alertas de blitz, radar e acidente ficam em estado local (`HazardContext`), sem fonte em tempo real.
 
 ## 📄 License
 
-MIT, conforme o campo `license` de `package.json`. O repositório ainda não tem um arquivo `LICENSE`.
+MIT, conforme o campo `license` de `package.json` e o arquivo [LICENSE](LICENSE).
 
 ---
 

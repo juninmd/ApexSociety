@@ -10,7 +10,12 @@ interface ButtonsProps {
 export default function Buttons({ handleDownloadApp, handleExploreEvents }: ButtonsProps) {
     return (
         <>
-            <TouchableOpacity style={styles.button} onPress={handleDownloadApp} activeOpacity={0.8}>
+            <TouchableOpacity
+                style={styles.button}
+                onPress={handleDownloadApp}
+                activeOpacity={0.8}
+                accessibilityRole="button"
+            >
                 <Text style={styles.buttonText}>VER CÓDIGO FONTE</Text>
             </TouchableOpacity>
 
@@ -18,6 +23,7 @@ export default function Buttons({ handleDownloadApp, handleExploreEvents }: Butt
                 style={styles.secondaryButton}
                 onPress={handleExploreEvents}
                 activeOpacity={0.8}
+                accessibilityRole="button"
             >
                 <Text style={styles.secondaryButtonText}>ACESSAR O APP WEB</Text>
             </TouchableOpacity>

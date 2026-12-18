@@ -30,9 +30,9 @@ export default function GhostRunnerBounty({ isGhostMode, heatLevel }: GhostRunne
                 addReputation(bounty);
                 showAlert(`GHOST RUNNER BONUS: +${bounty} REP FOR SUCCESSFUL EVASION`);
             }
-            setTimeout(() => setEvasionTime(0), 0);
             evasionTimeRef.current = 0;
-            return;
+            const resetTimer = setTimeout(() => setEvasionTime(0), 0);
+            return () => clearTimeout(resetTimer);
         }
 
         const interval = setInterval(() => {

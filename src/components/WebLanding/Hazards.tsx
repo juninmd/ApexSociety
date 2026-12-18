@@ -19,6 +19,7 @@ export default function Hazards({
                 style={styles.reportButton}
                 onPress={handleReportBlitz}
                 activeOpacity={0.8}
+                accessibilityRole="button"
             >
                 <Text style={styles.reportButtonText}>BLITZ</Text>
             </TouchableOpacity>
@@ -30,6 +31,7 @@ export default function Hazards({
                 ]}
                 onPress={handleReportRadar}
                 activeOpacity={0.8}
+                accessibilityRole="button"
             >
                 <Text style={styles.reportButtonText}>RADAR</Text>
             </TouchableOpacity>
@@ -41,6 +43,7 @@ export default function Hazards({
                 ]}
                 onPress={handleReportAcidente}
                 activeOpacity={0.8}
+                accessibilityRole="button"
             >
                 <Text style={styles.reportButtonText}>ACIDENTE</Text>
             </TouchableOpacity>

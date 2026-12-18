@@ -1,4 +1,12 @@
-import React, { createContext, useContext, useRef, useState, ReactNode } from 'react';
+import React, {
+    createContext,
+    useCallback,
+    useContext,
+    useMemo,
+    useRef,
+    useState,
+    ReactNode,
+} from 'react';
 
 interface ReputationContextType {
     reputation: number;
@@ -39,57 +47,70 @@ export const ReputationProvider: React.FC<ReputationProviderProps> = ({ children
     // Earning, spending or checking in counts as activity and postpones the decay.
     const [mountedAt] = useState<number>(() => Date.now());
     const lastActiveRef = useRef<number>(mountedAt);
-    const markActive = () => {
+    const markActive = useCallback(() => {
         lastActiveRef.current = Date.now();
-    };
+    }, []);
     const [isDecaying, setIsDecaying] = useState(false);
     const [hasVipPass, setHasVipPass] = useState(false);
     const [checkedInHotspots, setCheckedInHotspots] = useState<string[]>([]);
     const [checkedInEvents, setCheckedInEvents] = useState<string[]>([]);
 
-    const checkInHotspot = (id: string) => {
-        if (!checkedInHotspots.includes(id)) {
-            setCheckedInHotspots((prev) => [...prev, id]);
+    const addReputation = useCallback(
+        (amount: number) => {
+            markActive();
+            setReputation((prev) => prev + amount);
+        },
+        [markActive],
+    );
+
+    const addScoutScore = useCallback(
+        (amount: number) => {
+            markActive();
+            setScoutScore((prev) => prev + amount);
+        },
+        [markActive],
+    );
+
+    const checkInHotspot = useCallback(
+        (id: string) => {
+            if (checkedInHotspots.includes(id)) return false; // Already checked in
+            setCheckedInHotspots((prev) => (prev.includes(id) ? prev : [...prev, id]));
             addReputation(50);
-            return true; // Successfully checked in
-        }
-        return false; // Already checked in
-    };
+            return true;
+        },
+        [checkedInHotspots, addReputation],
+    );
 
     // Reputation for an event is awarded once per session, even if the card is unmounted and remounted.
-    const markEventCheckedIn = (id: string) => {
-        if (checkedInEvents.includes(id)) return false;
-        markActive();
-        setCheckedInEvents((prev) => (prev.includes(id) ? prev : [...prev, id]));
-        return true;
-    };
-
-    const toggleNemesis = (userId: string) => {
-        setNemesisId((prev) => (prev === userId ? null : userId));
-    };
-
-    const spendReputation = (amount: number) => {
-        if (reputation >= amount) {
+    const markEventCheckedIn = useCallback(
+        (id: string) => {
+            if (checkedInEvents.includes(id)) return false;
             markActive();
-            setReputation((prev) => prev - amount);
+            setCheckedInEvents((prev) => (prev.includes(id) ? prev : [...prev, id]));
             return true;
-        }
-        return false;
-    };
+        },
+        [checkedInEvents, markActive],
+    );
 
-    const addReputation = (amount: number) => {
-        markActive();
-        setReputation((prev) => prev + amount);
-    };
+    const toggleNemesis = useCallback((userId: string) => {
+        setNemesisId((prev) => (prev === userId ? null : userId));
+    }, []);
 
-    const addScoutScore = (amount: number) => {
-        markActive();
-        setScoutScore((prev) => prev + amount);
-    };
+    const spendReputation = useCallback(
+        (amount: number) => {
+            if (reputation >= amount) {
+                markActive();
+                setReputation((prev) => prev - amount);
+                return true;
+            }
+            return false;
+        },
+        [reputation, markActive],
+    );
 
-    const unlockVipPass = () => {
+    const unlockVipPass = useCallback(() => {
         setHasVipPass(true);
-    };
+    }, []);
 
     // Gamified Underground Reputation Decay
     React.useEffect(() => {
@@ -113,26 +134,40 @@ export const ReputationProvider: React.FC<ReputationProviderProps> = ({ children
         return () => clearInterval(interval);
     }, []);
 
-    return (
-        <ReputationContext.Provider
-            value={{
-                reputation,
-                scoutScore,
-                nemesisId,
-                isDecaying,
-                hasVipPass,
-                checkedInHotspots,
-                checkedInEvents,
-                addReputation,
-                addScoutScore,
-                spendReputation,
-                toggleNemesis,
-                unlockVipPass,
-                checkInHotspot,
-                markEventCheckedIn,
-            }}
-        >
-            {children}
-        </ReputationContext.Provider>
+    const value = useMemo(
+        () => ({
+            reputation,
+            scoutScore,
+            nemesisId,
+            isDecaying,
+            hasVipPass,
+            checkedInHotspots,
+            checkedInEvents,
+            addReputation,
+            addScoutScore,
+            spendReputation,
+            toggleNemesis,
+            unlockVipPass,
+            checkInHotspot,
+            markEventCheckedIn,
+        }),
+        [
+            reputation,
+            scoutScore,
+            nemesisId,
+            isDecaying,
+            hasVipPass,
+            checkedInHotspots,
+            checkedInEvents,
+            addReputation,
+            addScoutScore,
+            spendReputation,
+            toggleNemesis,
+            unlockVipPass,
+            checkInHotspot,
+            markEventCheckedIn,
+        ],
     );
+
+    return <ReputationContext.Provider value={value}>{children}</ReputationContext.Provider>;
 };
