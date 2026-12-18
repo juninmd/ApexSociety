@@ -26,7 +26,6 @@ import SlipstreamBanner from '../components/SlipstreamBanner';
 import { usePerfectRoute } from '../hooks/usePerfectRoute';
 import GhostRunnerBounty from '../components/GhostRunnerBounty';
 import WeatherHazardBanner from '../components/WeatherHazardBanner';
-import { Location } from '../types';
 
 export default function DriveModeScreen() {
     const [pulseAnim] = useState(() => new Animated.Value(1));
@@ -61,7 +60,7 @@ export default function DriveModeScreen() {
           }
         : null;
 
-    usePerfectRoute(location as Location, mockDestination as Location);
+    usePerfectRoute(location, mockDestination);
 
     return (
         <View style={styles.container}>
@@ -73,7 +72,7 @@ export default function DriveModeScreen() {
                     isGhostMode={isGhostMode}
                     onToggleGhostMode={handleToggleGhostMode}
                     heatLevel={heatLevel}
-                    currentLocation={location as Location}
+                    currentLocation={location ?? undefined}
                 />
                 {!isGhostMode && <PitWallFeed />}
                 <GhostRunnerBounty isGhostMode={isGhostMode} heatLevel={heatLevel} />

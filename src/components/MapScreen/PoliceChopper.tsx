@@ -2,20 +2,21 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Animated } from 'react-native';
 import { Circle } from 'react-native-maps';
 import { useHazards } from '../../context/HazardContext';
-import { useMapRegion } from '../../hooks/useMapRegion';
 
-export default function PoliceChopper() {
+interface PoliceChopperProps {
+    region: {
+        latitude: number;
+        longitude: number;
+    };
+}
+
+export default function PoliceChopper({ region }: PoliceChopperProps) {
     const { heatLevel } = useHazards();
-    const { region } = useMapRegion();
     const [sweepAnim] = useState(() => new Animated.Value(0));
     const animRef = useRef<Animated.CompositeAnimation | null>(null);
-    const [isMountedState, setIsMountedState] = useState(true);
-
     const [currentRadius, setCurrentRadius] = useState(800);
 
     useEffect(() => {
-        let isMounted = true;
-
         if (heatLevel >= 4) {
             animRef.current = Animated.loop(
                 Animated.sequence([
@@ -40,7 +41,6 @@ export default function PoliceChopper() {
         }
 
         return () => {
-            isMounted = false;
             if (animRef.current) {
                 animRef.current.stop();
             }
@@ -61,7 +61,7 @@ export default function PoliceChopper() {
         }
     }, [heatLevel, sweepAnim]);
 
-    if (heatLevel < 4 || !isMountedState) {
+    if (heatLevel < 4) {
         return null;
     }
 

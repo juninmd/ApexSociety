@@ -9,24 +9,19 @@ export default function EventHypeIndicator({ hypeScore }: EventHypeIndicatorProp
     const [pulseAnim] = useState(() => new Animated.Value(0));
 
     useEffect(() => {
-        if (hypeScore >= 100) {
-            Animated.loop(
-                Animated.sequence([
-                    Animated.timing(pulseAnim, {
-                        toValue: 1,
-                        duration: 800,
-                        useNativeDriver: true,
-                    }),
-                    Animated.timing(pulseAnim, {
-                        toValue: 0,
-                        duration: 800,
-                        useNativeDriver: true,
-                    }),
-                ]),
-            ).start();
-        } else {
+        if (hypeScore < 100) {
             pulseAnim.setValue(0);
+            return;
         }
+
+        const loop = Animated.loop(
+            Animated.sequence([
+                Animated.timing(pulseAnim, { toValue: 1, duration: 800, useNativeDriver: true }),
+                Animated.timing(pulseAnim, { toValue: 0, duration: 800, useNativeDriver: true }),
+            ]),
+        );
+        loop.start();
+        return () => loop.stop();
     }, [hypeScore, pulseAnim]);
 
     if (hypeScore < 100) {

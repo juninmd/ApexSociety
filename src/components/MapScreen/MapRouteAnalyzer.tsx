@@ -5,16 +5,25 @@ import { useHazards } from '../../context/HazardContext';
 import { useWeather } from '../../hooks/useWeather';
 import { useEvasionRoute } from '../../hooks/useEvasionRoute';
 import { useCruisePlanner } from '../../hooks/useCruisePlanner';
+import { Location } from '../../types';
 import { styles } from './MapRouteAnalyzerStyles';
+
+interface RoutePlanner {
+    isPlannerActive: boolean;
+    togglePlanner: () => void;
+    addWaypoint: (location: Location) => void;
+}
 
 interface MapRouteAnalyzerProps {
     visible: boolean;
+    planner?: RoutePlanner;
 }
 
-export default function MapRouteAnalyzer({ visible }: MapRouteAnalyzerProps) {
+export default function MapRouteAnalyzer({ visible, planner }: MapRouteAnalyzerProps) {
+    const localPlanner = useCruisePlanner();
+    const { isPlannerActive, togglePlanner, addWaypoint } = planner ?? localPlanner;
     const { hazards, heatLevel } = useHazards();
     const { calculateEvasionRoute, evasionRouteActive } = useEvasionRoute();
-    const { addWaypoint, togglePlanner, isPlannerActive } = useCruisePlanner();
     const { isRaining } = useWeather();
     const [rivalDetected, setRivalDetected] = useState(false);
     const [safehouseRouted, setSafehouseRouted] = useState(false);
@@ -42,6 +51,15 @@ export default function MapRouteAnalyzer({ visible }: MapRouteAnalyzerProps) {
     }, [heatLevel]);
 
     if (!visible) return null;
+
+    const plotEvasionRoute = () => {
+        const waypoints = calculateEvasionRoute(hazards, {
+            latitude: -23.5505,
+            longitude: -46.6333,
+        });
+        if (!isPlannerActive) togglePlanner();
+        waypoints.forEach((waypoint) => addWaypoint(waypoint));
+    };
 
     let score = 1.0;
     if (heatLevel > 0) score += 0.5 * heatLevel;
@@ -90,12 +108,7 @@ export default function MapRouteAnalyzer({ visible }: MapRouteAnalyzerProps) {
                             { borderColor: '#00FFFF', backgroundColor: 'rgba(0, 255, 255, 0.1)' },
                         ]}
                         onPress={() => {
-                            const waypoints = calculateEvasionRoute(hazards, {
-                                latitude: -23.5505,
-                                longitude: -46.6333,
-                            }); // default SP center
-                            if (!isPlannerActive) togglePlanner();
-                            waypoints.forEach((wp) => addWaypoint(wp));
+                            plotEvasionRoute();
                             setSafehouseRouted(true);
                         }}
                     >
@@ -104,17 +117,7 @@ export default function MapRouteAnalyzer({ visible }: MapRouteAnalyzerProps) {
                         </Text>
                     </TouchableOpacity>
                 ) : (
-                    <TouchableOpacity
-                        style={styles.evasionButton}
-                        onPress={() => {
-                            const waypoints = calculateEvasionRoute(hazards, {
-                                latitude: -23.5505,
-                                longitude: -46.6333,
-                            }); // default SP center
-                            if (!isPlannerActive) togglePlanner();
-                            waypoints.forEach((wp) => addWaypoint(wp));
-                        }}
-                    >
+                    <TouchableOpacity style={styles.evasionButton} onPress={plotEvasionRoute}>
                         <Text style={styles.evasionText}>
                             {evasionRouteActive
                                 ? 'EVASION ROUTE PLOTTED'

@@ -1,29 +1,33 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Location } from '../types';
 
+interface PlannerState {
+    active: boolean;
+    waypoints: Location[];
+}
+
 export function useCruisePlanner() {
-    const [isPlannerActive, setIsPlannerActive] = useState(false);
-    const [waypoints, setWaypoints] = useState<Location[]>([]);
+    const [planner, setPlanner] = useState<PlannerState>({ active: false, waypoints: [] });
 
-    const togglePlanner = () => {
-        setIsPlannerActive(!isPlannerActive);
-        if (isPlannerActive) {
-            setWaypoints([]); // clear on close
-        }
-    };
+    const togglePlanner = useCallback(() => {
+        setPlanner((prev) =>
+            prev.active ? { active: false, waypoints: [] } : { ...prev, active: true },
+        );
+    }, []);
 
-    const addWaypoint = (loc: Location) => {
-        if (!isPlannerActive) return;
-        setWaypoints((prev) => [...prev, loc]);
-    };
+    const addWaypoint = useCallback((loc: Location) => {
+        setPlanner((prev) =>
+            prev.active ? { ...prev, waypoints: [...prev.waypoints, loc] } : prev,
+        );
+    }, []);
 
-    const clearWaypoints = () => {
-        setWaypoints([]);
-    };
+    const clearWaypoints = useCallback(() => {
+        setPlanner((prev) => (prev.waypoints.length === 0 ? prev : { ...prev, waypoints: [] }));
+    }, []);
 
     return {
-        isPlannerActive,
-        waypoints,
+        isPlannerActive: planner.active,
+        waypoints: planner.waypoints,
         togglePlanner,
         addWaypoint,
         clearWaypoints,

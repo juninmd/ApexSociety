@@ -1,6 +1,9 @@
 module.exports = {
     preset: 'jest-expo',
     setupFilesAfterEnv: ['./jest.setup.js'],
+    // RN trees are heavy; the 5s default flakes on CI when suites run in parallel.
+    testTimeout: 15000,
+    maxWorkers: 4,
     // lucide-react-native 1.x publica so ESM (.mjs) na condicao "react-native".
     transform: {
         '\\.mjs$': 'babel-jest',

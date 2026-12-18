@@ -1,7 +1,6 @@
 import React from 'react';
-import { Polyline, Marker, Circle } from 'react-native-maps';
+import { Polyline, Marker } from 'react-native-maps';
 import { theme } from '../../theme';
-import { MOCK_TERRITORIES } from '../../data/mock';
 import { useHazards } from '../../context/HazardContext';
 
 interface MapCruisePlannerProps {
@@ -48,17 +47,6 @@ export default function MapCruisePlanner({ waypoints }: MapCruisePlannerProps) {
             ))}
             {waypoints.map((wp, index) => (
                 <Marker key={`wp-${index}`} coordinate={wp} pinColor={theme.colors.secondary} />
-            ))}
-            {/* Crew Territories Layer */}
-            {MOCK_TERRITORIES.map((territory) => (
-                <Circle
-                    key={territory.id}
-                    center={territory.center}
-                    radius={territory.radius}
-                    fillColor={territory.color}
-                    strokeColor={territory.color.replace('0.2', '0.8')}
-                    strokeWidth={2}
-                />
             ))}
         </>
     );

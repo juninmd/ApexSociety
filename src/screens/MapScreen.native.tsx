@@ -78,7 +78,7 @@ export default function MapScreen() {
                 <MapHotspots />
                 <MapMarkers />
                 <MapHazards />
-                <PoliceChopper />
+                <PoliceChopper region={region} />
                 {sosLocation && (
                     <Circle
                         center={{
@@ -103,7 +103,10 @@ export default function MapScreen() {
             />
 
             <MapLegend />
-            <MapRouteAnalyzer visible={isAnalyzerActive} />
+            <MapRouteAnalyzer
+                visible={isAnalyzerActive}
+                planner={{ isPlannerActive, togglePlanner, addWaypoint }}
+            />
 
             <MapOverlay nextEvent={nextEvent} nextEventHost={nextEventHost} />
         </View>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, Animated } from 'react-native';
-import { Radio, Music, Volume2, VolumeX } from 'lucide-react-native';
+import { Radio, Volume2, VolumeX } from 'lucide-react-native';
 import { theme } from '../theme';
 import { styles } from './PirateRadioStyles';
 

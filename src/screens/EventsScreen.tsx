@@ -66,6 +66,7 @@ export default function EventsScreen() {
                             attendees={event.attendees}
                             isPrivate={event.isPrivate}
                             eventType={event.eventType}
+                            hypeScore={event.hypeScore}
                             riskLevel={event.riskLevel}
                             prize={event.prize}
                             isSecret={event.isSecret}

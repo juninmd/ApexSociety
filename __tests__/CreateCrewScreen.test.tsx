@@ -41,6 +41,19 @@ describe('<CreateCrewScreen />', () => {
         );
     });
 
+    it('rejects whitespace-only name or tag', async () => {
+        const { getByPlaceholderText, getAllByText } = await render(<CreateCrewScreen />);
+
+        await fireEvent.changeText(getByPlaceholderText('Ex: Corredores Noturnos'), '   ');
+        await fireEvent.changeText(getByPlaceholderText('Ex: CORR'), '   ');
+        await fireEvent.press(getAllByText('CRIAR EQUIPE')[1]);
+
+        expect(Alert.alert).toHaveBeenCalledWith(
+            'Erro',
+            'Por favor, preencha o Nome e a Tag da Equipe',
+        );
+    });
+
     it('shows error if tag is more than 5 characters', async () => {
         const { getByPlaceholderText, getAllByText } = await render(<CreateCrewScreen />);
 
